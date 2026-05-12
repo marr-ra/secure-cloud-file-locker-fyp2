@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "cloud-file-locker-fyp",
+  "private_key_id": "21c403ddc08f261efb5087866fab7cb13d6a970f",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCy6z0355XJmz4h\nKnIUa4IemxcH4OeKbzOrCvOKc2hi1R2jzoqlJJHLEEy4ud2YrlJEHGnVpDyJQMKW\nluxAjoO8vI59yKBbpg1ftXQGqFS5m/l/u9QUTan6YIR1PjP7lWdcrCkZhnFvEdki\nadfmD2PBHRSXA5pAk/Z98rHkOuFsMYYtrj0zwmi7Pt1tdQiEXu0DvnwI98UImhEL\n3KQn4Yk/ggQjy0BCti9h1bovzgrBt/Sn5ETYCUWIqpaEXNKKMUAmZ+o3gTjWyUD6\nxAWoeOO+hjuYyKBRaIpqHwGHL/ZhWmV/QEWSx/SWiGw0ttvhdDtC13nkNBBemfPr\nKdi8Xv0zAgMBAAECggEAQkELI+MNnCDxMl3h7b7b6dJ7hk7Z3vEL3IhLJBdVbdfG\nSIzo2Xt/w4bvKi6lqO7QhulQpazSP+8rv5D2vncnwGHAkEKVYyrL5AexBfAao7rm\n+s6Gm9ggnBdWpYXZwQ2Tv4T/GTUoVz1wPyabrNVBFtdacwuB+Ozxx7Tx+/Zz2Fil\n+R4synSBowtq3+cyZ9Qjip3C7OirhEKt24Bc77gli2TOMJqBfdAIDlRJi/2u1l8u\nb9AjXqysCTk/sEpeVJTpqIqR2boYYmu7F5rxVMFiXdah+sDyql3+qb7X1OA3Bk8s\nJFb9RTpdEzfygqMosHt0vgXkb/UL5xtrFUEM4koU2QKBgQDX6x8XDJXdGsgBpTpl\nP+MR5g3LDA0YTpV2dMFdn6ZXvxNPEMsI+gIM4m4IowPx9e4xR6ykBJWxUbBrj6Mo\nDaXqKLW3n3UktNMZBjUMr/WjNUUYu6bOY8amnkcAHenIV87ciuuGLeAaoW+vBC9q\n74xvkqORCwlw0r6sh1t1hCaDSwKBgQDUIdM8fQly9ql7fEHD8RM8WcxrBa/YfQtx\nhGVsM1W0YjkCLjmQDYaEu8V47rHAm9VxS/1Ng8LgUbGm6atvPuv4NsW+1HMIRps5\n/seelnn9NP9AT8KDiFkJBRoPdFbU+YkP1FHchaBNTQDsSy8I5ZVFa4OH/f302Kx6\nTnBBVXDUuQKBgGRSGEXrUQ5ETT2GeZVlk6lTTIFU/hiXGpbJNLa9YNpQKzaHRO7M\nynsWEa3tn/2iGKPI+4vRnYOfwuqW+GW5wacEdznz2sfNRG/SFH/qmaTVMV+GgMBQ\nV5I+5BpHy8GMGs8ZtMjJM+DrtSqKNUXoO0Xzyg+wIxjKslETKwl09zf1AoGATPtF\ndBMQJcc7tBNgrmHDEEiqNUBoExE14OkiAUUT2hU3CQKLYyp1YZ/exscgfHxQ1f+0\nmbeyNcOPy7nKu+FCst31nw3r/NnapQ4/lN6YwHnGE6meNit53Bsc3PTkOf+gbL0p\nQ/S+Oq8yIY4bMIhYRkwA/I4A5iTnWq8yb5M5EgkCgYBlf2MvLaSeHKRrDFqhDB/l\n4fwjjoYjefyFNnOgHTtlo4PBz7fZbVWilz1SreB1mwQFwbzVWSQCQhy9jJQRZnKf\nUqbAl7co9gTs7nrb+utw1ZGcfzth/wUjldPK90T66E0R9po3qRaI/VViFRJPLE/I\nbOk9AnRIhZbHMVtuDmDBDg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@cloud-file-locker-fyp.iam.gserviceaccount.com",
+  "client_id": "116288133233130239067",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40cloud-file-locker-fyp.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

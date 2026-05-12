@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File{% endblock %}
+{% block page_title %}Upload New File{% endblock %}
+
+{% block content %}
+
+    <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+        
+        <p style="color: #7f8c8d; margin-bottom: 30px; font-size: 15px;">
+            Client-Side Encryption — Your file is encrypted in your browser before upload
+        </p>
+
+        {% if error %}
+        <div class="error" style="margin-bottom: 20px;">{{ error }}</div>
+        {% endif %}
+
+        <!-- Encryption status -->
+        <div id="statusBox" style="display:none; padding:15px; border-radius:8px; 
+             margin-bottom:25px; text-align:center; font-weight:bold;"></div>
+
+        <div style="background: #f8f9fa; padding: 40px 30px; border-radius: 12px; border: 2px dashed #ddd;">
+            <input type="file" id="fileInput" required 
+                   style="margin-bottom:20px; font-size:16px;">
+            
+            <button type="button" onclick="encryptAndUpload()" 
+                    style="width:100%; max-width:400px; padding:16px; font-size:17px; 
+                           background:#27ae60; color:white; border:none; border-radius:8px; cursor:pointer;">
+                🔒 Encrypt & Upload File
+            </button>
+        </div>
+
+        <!-- Progress bar -->
+        <div id="progressWrapper" style="display:none; margin-top:30px;">
+            <div style="background:#eee; border-radius:8px; overflow:hidden; height:12px; max-width:600px; margin:0 auto;">
+                <div id="progressBar" style="width:0%; height:100%; background:#2f80ed; transition:width 0.4s ease;"></div>
+            </div>
+            <p id="progressLabel" style="text-align:center; font-size:15px; color:#555; margin-top:10px;"></p>
+        </div>
+
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ─────────────────────────────────────────────────────────────────────────
+    // PASSWORD INJECTION FROM FLASK
+    // ─────────────────────────────────────────────────────────────────────────
+    const SESSION_PASSWORD = {{ session_password | tojson }};
+    const SESSION_USERNAME = {{ session_username | tojson }};
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // KEY DERIVATION
+    // ─────────────────────────────────────────────────────────────────────────
+    async function deriveKey(password, username) {
+        const rawKey = password + ":" + username;
+        const encoder = new TextEncoder();
+        const keyData = encoder.encode(rawKey);
+
+        const hashBuffer = await crypto.subtle.digest("SHA-256", keyData);
+
+        return await crypto.subtle.importKey(
+            "raw",
+            hashBuffer,
+            { name: "AES-CBC" },
+            false,
+            ["encrypt", "decrypt"]
+        );
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // AES-256-CBC ENCRYPTION
+    // ─────────────────────────────────────────────────────────────────────────
+    async function encryptBytes(fileBytes, key) {
+        const iv = crypto.getRandomValues(new Uint8Array(16));
+
+        const ciphertext = await crypto.subtle.encrypt(
+            { name: "AES-CBC", iv: iv },
+            key,
+            fileBytes
+        );
+
+        const combined = new Uint8Array(16 + ciphertext.byteLength);
+        combined.set(iv, 0);
+        combined.set(new Uint8Array(ciphertext), 16);
+        return combined;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // MAIN UPLOAD FUNCTION
+    // ─────────────────────────────────────────────────────────────────────────
+    async function encryptAndUpload() {
+        const fileInput = document.getElementById("fileInput");
+        const statusBox = document.getElementById("statusBox");
+        const progressWrapper = document.getElementById("progressWrapper");
+        const progressBar = document.getElementById("progressBar");
+        const progressLabel = document.getElementById("progressLabel");
+
+        if (!fileInput.files.length) {
+            showStatus("Please select a file first.", "error");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        try {
+            showStatus("📖 Reading file...", "info");
+            setProgress(10, "Reading file...");
+            const fileBytes = await readFileAsBytes(file);
+
+            showStatus("🔑 Deriving encryption key...", "info");
+            setProgress(30, "Deriving key...");
+            const key = await deriveKey(SESSION_PASSWORD, SESSION_USERNAME);
+
+            showStatus("🔒 Encrypting file in your browser...", "info");
+            setProgress(50, "Encrypting with AES-256...");
+            const encryptedBytes = await encryptBytes(fileBytes, key);
+
+            showStatus("☁️ Uploading encrypted file to cloud...", "info");
+            setProgress(75, "Uploading...");
+
+            const formData = new FormData();
+            const encryptedBlob = new Blob([encryptedBytes], { type: "application/octet-stream" });
+            formData.append("file", encryptedBlob, file.name);
+            formData.append("original_filename", file.name);
+            formData.append("filesize", file.size);
+
+            const response = await fetch("/upload_encrypted", {
+                method: "POST",
+                body: formData
+            });
+
+            if (response.ok) {
+                setProgress(100, "Upload Complete!");
+                showStatus("✅ File encrypted and uploaded successfully!", "success");
+                setTimeout(() => window.location.href = "/dashboard", 1800);
+            } else {
+                const errorText = await response.text();
+                showStatus("❌ Upload failed: " + errorText, "error");
+            }
+
+        } catch (err) {
+            showStatus("❌ Error: " + err.message, "error");
+        }
+    }
+
+    function readFileAsBytes(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = e => resolve(e.target.result);
+            reader.onerror = () => reject(new Error("Failed to read file"));
+            reader.readAsArrayBuffer(file);
+        });
+    }
+
+    function showStatus(message, type) {
+        const box = document.getElementById("statusBox");
+        box.style.display = "block";
+        box.textContent = message;
+
+        if (type === "success") {
+            box.style.background = "#d4edda";
+            box.style.color = "#155724";
+        } else if (type === "error") {
+            box.style.background = "#ffe5e5";
+            box.style.color = "#b30000";
+        } else {
+            box.style.background = "#e8f4fd";
+            box.style.color = "#1a5276";
+        }
+    }
+
+    function setProgress(percent, label) {
+        const wrapper = document.getElementById("progressWrapper");
+        const bar = document.getElementById("progressBar");
+        const lbl = document.getElementById("progressLabel");
+        
+        wrapper.style.display = "block";
+        bar.style.width = percent + "%";
+        lbl.textContent = label;
+    }
+</script>
+{% endblock %}

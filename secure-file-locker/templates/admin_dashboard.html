@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}🔐 Admin Panel - All Files{% endblock %}
+
+{% block content %}
+
+    <p style="color: #7f8c8d; margin-bottom: 20px;">
+        Administrator File Management Dashboard
+    </p>
+
+    <!-- Search Bar -->
+    <div style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" class="search-box" 
+               placeholder="🔍 Search files by name or owner..." 
+               onkeyup="filterFiles()">
+    </div>
+
+    <table id="fileTable" style="width:100%; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Filename</th>
+                <th>Owner</th>
+                <th>Size (KB)</th>
+                <th>Uploaded At</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="fileTableBody">
+        {% if files %}
+            {% for file in files %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ file.filename }}</td>
+                <td><strong>{{ file.owner }}</strong></td>
+                <td>{{ (file.filesize / 1024)|round(2) }}</td>
+                <td>{{ file.upload_time }}</td>
+                <td><span class="badge">{{ file.status }}</span></td>
+                <td>
+                    <div style="display:flex; gap:6px;">
+                        <a class="action-btn" href="/download/{{ file.id }}">Download</a>
+                        <form action="{{ url_for('delete', file_id=file.id) }}" method="POST" 
+                              style="display:inline;" 
+                              onsubmit="return confirm('Are you sure you want to delete {{ file.filename }}?');">
+                            <button type="submit" class="action-btn" 
+                                    style="background:#e74c3c;">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="7" style="text-align:center; padding:80px;">
+                    No files in the system
+                </td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function filterFiles() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        const rows = document.querySelectorAll("#fileTableBody tr");
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(input)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+</script>
+{% endblock %}

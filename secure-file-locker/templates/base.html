@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Secure Cloud File Locker{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f4f6f9;
+            height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            padding: 0 24px 25px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2f80ed;
+        }
+
+        .nav-link {
+            padding: 14px 24px;
+            color: #34495e;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #f1f5f9;
+            color: #2f80ed;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 18px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-area {
+            padding: 25px 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .btn-upload {
+            background: #27ae60;
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">🔐 Secure Locker</div>
+        
+        {% if is_admin or session.get('is_admin') or session.get('role') == 'admin' %}
+            <!-- ADMIN NAVIGATION -->
+            <a href="/admin_dashboard" class="nav-link">🏠 Admin Dashboard</a>
+            <a href="/audit_logs" class="nav-link">🔍 All Activity Logs</a>
+            <a href="/upload" class="nav-link">⬆️ Upload File (Admin)</a>
+            {% else %}
+            <!-- USER NAVIGATION -->
+            <a href="/dashboard" class="nav-link">🏠 My Dashboard</a>
+            <a href="/upload" class="nav-link">⬆️ Upload File</a>
+            <a href="/user_logs" class="nav-link">🔍 My Activity Logs</a>
+        {% endif %}
+
+        <div style="margin-top: auto; padding: 20px 24px;">
+            <a href="/logout" class="nav-link" style="color:#e74c3c;">🚪 Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            {% if not is_admin %}
+                <a href="/upload" class="btn-upload">+ New File</a>
+            {% endif %}
+        </div>
+
+        <div class="content-area">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

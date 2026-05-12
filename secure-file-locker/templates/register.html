@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+{% block page_title %}Secure Cloud File Locker{% endblock %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 20px;">
+    <div style="background: white; width: 100%; max-width: 460px; padding: 40px 35px; 
+                border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);">
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="margin: 0 0 8px 0; font-size: 28px; color: #2c3e50;">
+                🔐 Secure Locker
+            </h1>
+            <p style="color: #7f8c8d; margin: 0;">Create New Account</p>
+        </div>
+
+        {% if error %}
+        <div class="error" style="margin-bottom: 20px;">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required 
+                   style="width:100%; padding:14px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+            
+            <input type="password" name="password" placeholder="Password" required 
+                   style="width:100%; padding:14px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+
+            <!-- 4-Digit PIN -->
+            <input type="password" name="pin" placeholder="4-Digit Security PIN" 
+                   maxlength="4" pattern="\d{4}" title="PIN must be exactly 4 digits"
+                   required style="width:100%; padding:14px; margin-bottom:8px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+            
+            <small style="display:block; margin-bottom:20px; color:#666; text-align:center;">
+                🔐 This PIN will be required every time you log in
+            </small>
+
+            <button type="submit" 
+                    style="width:100%; padding:14px; background:#27ae60; color:white; 
+                           border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer;">
+                Create Account
+            </button>
+        </form>
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="/login" style="color:#2f80ed; text-decoration:none;">
+                ← Back to Login
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .sidebar, .top-bar {
+        display: none !important;
+    }
+    .main-content {
+        padding: 0;
+    }
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+</style>
+{% endblock %}

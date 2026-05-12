@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Encryption</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container fade-in">
+
+    <div class="header">
+        <h2>Encryption Verification</h2>
+        <p>Proof that your file is encrypted in Firebase</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Original Filename</b></td>
+                <td>{{ file.original_filename }}</td>
+            </tr>
+            <tr>
+                <td><b>Stored in Firebase as</b></td>
+                <td>{{ file.filename }}</td>
+            </tr>
+            <tr>
+                <td><b>File Size (original)</b></td>
+                <td>{{ (file.filesize / 1024) | round(2) }} KB</td>
+            </tr>
+            <tr>
+                <td><b>Encryption Status</b></td>
+                <td><span class="badge">{{ file.status }}</span></td>
+            </tr>
+            <tr>
+                <td><b>Owner</b></td>
+                <td>{{ file.owner }}</td>
+            </tr>
+            <tr>
+                <td><b>Uploaded At</b></td>
+                <td>{{ file.upload_time }}</td>
+            </tr>
+            <tr>
+                <td><b>Firebase Storage Path</b></td>
+                <td>{{ file.storage_path }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <!-- Encrypted bytes proof -->
+    <div class="header" style="background:#1a1a2e; margin-top:10px;">
+        <h3 style="margin:0;">🔒 Raw Encrypted Bytes (What Firebase Stores)</h3>
+        <p style="margin:5px 0 0 0; font-size:13px;">This is unreadable ciphertext — the original file cannot be recovered without the correct key</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Format</th>
+                <th>First 100 Bytes Preview</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>HEX</b><br><small>(what Firebase sees)</small></td>
+                <td>
+                    <code style="word-break:break-all; color:#27ae60; font-size:13px;">
+                        {{ hex_preview }}
+                    </code>
+                </td>
+            </tr>
+            <tr>
+                <td><b>RAW BYTES</b><br><small>(binary representation)</small></td>
+                <td>
+                    <code style="word-break:break-all; color:#e74c3c; font-size:13px;">
+                        {{ raw_preview }}
+                    </code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <div style="text-align:center;">
+        <a class="action-btn" href="/dashboard" style="padding: 10px 20px;">← Back to Dashboard</a>
+    </div>
+    <br>
+
+</div>
+</body>
+</html>

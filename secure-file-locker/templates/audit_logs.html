@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Logs - Admin{% endblock %}
+{% block page_title %}🔍 System Audit Logs{% endblock %}
+
+{% block content %}
+
+    <p style="color: #7f8c8d; margin-bottom: 20px;">
+        Full System Activity — All Users Movements
+    </p>
+
+    <div style="margin-bottom: 15px; padding: 10px 15px; background: #f0f8ff; border-radius: 8px; border-left: 5px solid #2f80ed;">
+        <strong>Admin View:</strong> Showing all actions performed by every user on the platform.
+    </div>
+
+    <!-- Search Bar -->
+    <div style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" class="search-box" 
+               placeholder="🔍 Search by username, action, or details..." 
+               onkeyup="filterTable()">
+    </div>
+
+    <table id="logsTable" style="width:100%; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Timestamp</th>
+                <th>Username</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if logs %}
+            {% for log in logs %}
+            <tr class="log-row log-{{ log.action.lower().replace('_', '-') }}">
+                <td>{{ loop.index }}</td>
+                <td>{{ log.timestamp }}</td>
+                <td><strong>{{ log.username }}</strong></td>
+                <td>
+                    <span class="action-badge badge-{{ log.action.lower().replace('_', '-') }}">
+                        {{ log.action }}
+                    </span>
+                </td>
+                <td>{{ log.details }}</td>
+                <td><small>{{ log.ip_address }}</small></td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6" style="text-align:center; padding:80px 20px;">
+                    <h3>No audit logs available yet</h3>
+                </td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function filterTable() {
+        const filter = document.getElementById("searchInput").value.toLowerCase();
+        const rows = document.querySelectorAll("#logsTable tbody tr");
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    }
+</script>
+{% endblock %}

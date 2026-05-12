@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}My Activity Logs{% endblock %}
+{% block page_title %}🔍 My Activity Logs{% endblock %}
+
+{% block content %}
+
+    <p style="color: #7f8c8d; margin-bottom: 20px;">
+        Track all your actions on the website
+    </p>
+
+    <!-- Search Bar -->
+    <div style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" class="search-box" 
+               placeholder="🔍 Search in activity logs..." 
+               onkeyup="filterTable()">
+    </div>
+
+    <table id="logsTable" style="width:100%; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if logs %}
+            {% for log in logs %}
+            <tr class="log-row log-{{ log.action.lower().replace('_', '-') }}">
+                <td>{{ loop.index }}</td>
+                <td>{{ log.timestamp }}</td>
+                <td>
+                    <span class="action-badge badge-{{ log.action.lower().replace('_', '-') }}">
+                        {{ log.action }}
+                    </span>
+                </td>
+                <td>{{ log.details }}</td>
+                <td><small>{{ log.ip_address }}</small></td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5" style="text-align:center; padding:80px 20px;">
+                    <h3>📭 No activity logs yet</h3>
+                    <p>Your actions will appear here once you start using the system.</p>
+                </td>
+            </tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function filterTable() {
+        const filter = document.getElementById("searchInput").value.toLowerCase();
+        const rows = document.querySelectorAll("#logsTable tbody tr");
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? "" : "none";
+        });
+    }
+</script>
+{% endblock %}

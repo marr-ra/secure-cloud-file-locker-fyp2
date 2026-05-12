@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}My Files{% endblock %}
+
+{% block content %}
+
+    <!-- Search -->
+    <div style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" class="search-box" 
+               placeholder="🔍 Search files..." onkeyup="filterFiles()">
+    </div>
+
+    <table id="fileTable" style="width:100%; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Filename</th>
+                <th>Size (KB)</th>
+                <th>Uploaded At</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="fileTableBody">
+            <!-- Your existing table content remains the same -->
+            {% if files %}
+                {% for file in files %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ file.get('original_filename', file.filename) }}</td>
+                    <td>{{ (file.filesize / 1024)|round(2) }}</td>
+                    <td>{{ file.upload_time }}</td>
+                    <td><span class="badge">{{ file.status }}</span></td>
+                    <td>
+                        <div style="display:flex; gap:6px;">
+                            <a class="action-btn" href="/download/{{ file.id }}">Download</a>
+                            <a class="action-btn" href="/verify/{{ file.id }}" style="background:#8e44ad;">Verify</a>
+                            <form action="{{ url_for('delete', file_id=file.id) }}" method="POST" style="display:inline;" 
+                                  onsubmit="return confirm('Delete this file?');">
+                                <button type="submit" class="action-btn" style="background:#e74c3c;">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; padding:80px;">
+                        No files yet. Upload your first file!
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Your existing filterFiles() function here...
+    function filterFiles() {
+        // ... (paste your filter function)
+    }
+</script>
+{% endblock %}

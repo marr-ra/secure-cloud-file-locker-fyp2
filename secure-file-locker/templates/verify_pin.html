@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Verify PIN{% endblock %}
+{% block page_title %}Two-Factor Authentication{% endblock %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 20px;">
+    <div style="background: white; width: 100%; max-width: 440px; padding: 40px 35px; 
+                border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);">
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="margin: 0 0 10px 0; font-size: 28px; color: #2c3e50;">
+                🔐 Two-Factor Authentication
+            </h1>
+            <p style="color: #7f8c8d; margin: 0;">Enter your 4-digit security PIN</p>
+        </div>
+
+        {% if error %}
+        <div class="error" style="margin-bottom: 20px;">{{ error }}</div>
+        {% endif %}
+
+        <p style="text-align:center; color:#555; margin-bottom:25px;">
+            Welcome, <strong>{{ username }}</strong>!<br>
+            Please enter your PIN to continue.
+        </p>
+
+        <form method="POST">
+            <input type="password" name="pin" placeholder="••••" 
+                   maxlength="4" pattern="\d{4}" autofocus
+                   style="width:100%; padding:18px; text-align:center; font-size:28px; 
+                          letter-spacing:12px; border:1px solid #ddd; border-radius:8px; margin-bottom:20px;"
+                   required>
+            
+            <button type="submit" 
+                    style="width:100%; padding:14px; background:#27ae60; color:white; 
+                           border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer;">
+                Verify PIN
+            </button>
+        </form>
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="/logout" style="color:#e74c3c; text-decoration:none;">
+                ← Back to Login
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .sidebar, .top-bar {
+        display: none !important;
+    }
+    .main-content {
+        padding: 0;
+    }
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+</style>
+{% endblock %}
